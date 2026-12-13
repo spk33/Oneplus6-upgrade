@@ -28,8 +28,8 @@ LineageOS's built-in **Aperture** camera works reliably, but **GCam** dramatical
 - **How to load the `.xml` config:**
   1. Install the GCam APK and grant Camera/Mic/Location permissions.
   2. Grant **All files access** (`Files and media`) in App Info if loading configs fails.
-  3. Place the `.xml` config in the folder expected by that GCam build (commonly `/Downloads/Configs8/` or `/GCam/Configs8/`).
-  4. Double-tap the dark area beside the shutter button → select the OnePlus 6 XML → tap **Restore**.
+  3. Place the `.xml` config in `/sdcard/Download/`, `/sdcard/Download/MGC_8.1.101_Configs/`, or `/sdcard/GCam/Configs8/`.
+  4. Double-tap the dark area beside the shutter button (or open **Settings → Configs → Load**) → select `BeamingSG_final.xml` (or `OP6_6T-Balanced.xml`) → tap **Restore**. *(Verified on OnePlus 6 LineageOS 22.2: `BeamingSG_final.xml` loaded cleanly.)*
 
 ---
 
@@ -74,6 +74,15 @@ Check these native LineageOS 22.2 settings right after Phase 1:
 - **Display & Notch:** **Settings → Display** (LiveDisplay / Night Light, Ambient Display, notch/status bar padding).
 - **Button & Gesture Navigation:** **Settings → System → Gestures** (3-button or gesture nav, three-finger swipe screenshot, power menu torch).
 - **Weekly OTA Updates:** **Settings → System → Updater** *(Note: when rooted with Magisk, follow the Phase 2 OTA procedure — install OTA, do NOT reboot yet, open Magisk → Install → Install to Inactive Slot (After OTA), then reboot)*.
+
+---
+
+## Observed Phase 4 Verification *(2026-12-14 on OnePlus 6)*
+
+- **BSG GCam `8.1` (`org.codeaurora.snapcam`):** Installed `MGC_8.1.101_A9_GV2b_snap.apk` and verified loading `BeamingSG_final.xml` (`35,114` B). *(Observation: older `/op6-6t/` and `configs-bsg-01/` URLs on Celso Azevedo return 404; use `dev-bsg/f/dl88/` and `f/configs-bsg-00/`.)*
+- **AdAway `v6.1.4` (`org.adaway`):** Installed alongside Magisk's built-in `hosts` module; pre-granted root (`policy=2`) in `magisk.db` (required under Magisk `v31.1` since interactive `su` popups were removed).
+- **BCR `v3.12` + BCR-GUI `v1.16.0`:** Installed `BCR-3.12-release.zip` via `magisk --install-module`. *(Observation: module installs under `/data/adb/modules/com.chiller3.bcr`—not `bcr`—and mounts `/system/priv-app/com.chiller3.bcr/app-release.apk` with an `addon.d` survival script after reboot.)*
+- **Charging Control:** Verified `vendor.lineage.health.IChargingControl/default` is natively present in `service list` on `enchilada` LineageOS 22.2, avoiding the need for an extra ACC Magisk module.
 
 ---
 
