@@ -1,6 +1,6 @@
 # Phase 3 — Audio Tuning & Equalizer Without Losing Play Integrity *(Goal 3 — Optional)*
 
-> **Status:** Planned (complete **Phase 1** and **Phase 2 — BHIM & Play Integrity** first).  
+> **Status:** **Done** — Installed **Poweramp Equalizer** (`com.maxmpz.equalizer`), disabled stock `AudioFX` (`org.lineageos.audiofx`), granted `DUMP` permission for Advanced Player Tracking, and verified **SELinux remains `Enforcing`**.  
 > **Golden Rule:** **Always keep SELinux `Enforcing`.** Never flash any "SELinux Permissive" module — doing so immediately breaks Android sandbox security and triggers root/tampering flags in BHIM and banking apps.
 
 ---
@@ -31,7 +31,25 @@ The OnePlus 6 uses Qualcomm's **32-bit HIDL audio stack** and includes a dedicat
 
 ---
 
-## Procedure (If Installing a Root Audio Module)
+## Procedure A (Executed) — Non-Root Poweramp Equalizer Setup *(Zero Integrity Risk)*
+
+1. **Install Poweramp Equalizer** from Google Play Store (`com.maxmpz.equalizer`).
+2. **Disable Built-In LineageOS AudioFX** (prevents DSP conflicts):
+   ```powershell
+   adb shell su -c "pm disable-user --user 0 org.lineageos.audiofx"
+   ```
+   *(Or via phone UI: **Settings → Apps → See all apps → AudioFX → Disable**.)*
+3. **Enable Global Equalizer / Advanced Player Tracking:**
+   - Grant `DUMP` permission so Poweramp Equalizer can track apps like Spotify/YouTube Music cleanly without root hooks:
+     ```powershell
+     adb shell su -c "pm grant com.maxmpz.equalizer android.permission.DUMP"
+     ```
+   - Open **Poweramp Equalizer → Settings (☰) → Equalizer** → enable **Equalizer**, **Global Equalizer / Global Mix** (and/or **Advanced Player Tracking**), and load an **AutoEQ** preset for your headphones/IEMs.
+4. **Verify SELinux:** Confirmed `getenforce` → `Enforcing` with zero extra Magisk modules added.
+
+---
+
+## Procedure B (Alternative) — If Installing a Root Audio Module Instead
 
 1. **Disable Built-In LineageOS AudioFX (prevents DSP conflicts):**
    - On phone: **Settings → Apps → See all apps → AudioFX → Disable** (or turn it off inside AudioFX).

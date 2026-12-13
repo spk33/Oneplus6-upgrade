@@ -22,8 +22,8 @@ A complete, phased, real-world walkthrough for upgrading a **OnePlus 6 (`enchila
 | **Phase 0** | PC tools (`adb`/`fastboot`), PATH check, bootloader & device verification, ROM & GApps download + SHA-256 verification, pre-flash checklist | **Done** | [docs/PHASE-0-PREREQUISITES.md](docs/PHASE-0-PREREQUISITES.md) |
 | **Phase 1** | Flash `dtbo.img`, Lineage Recovery (`boot.img`), Format Data, sideload LineageOS 22.2 + MindTheGapps 15.0, first boot | **Done** | [docs/PHASE-1-LINEAGEOS-INSTALL.md](docs/PHASE-1-LINEAGEOS-INSTALL.md) |
 | **Phase 2** | Root with Magisk, EFS/`persist` backup, configure ZygiskNext, PlayIntegrityFork, TrickyStore & HMA-OSS, test BHIM UPI & Google Pay | **Partially Complete** *(Root + EFS + Mount/App hiding done; BHIM/GPay blocked pending valid OEM `keybox.xml`)* | [docs/PHASE-2-MAGISK-BANKING-BHIM.md](docs/PHASE-2-MAGISK-BANKING-BHIM.md) |
-| **Phase 3** | AudioFX / Wavelet / Poweramp EQ / JamesDSP / ViPER4Android / Dolby comparison, install chosen audio mod & re-verify Play Integrity | *Planned (Drafted)* | [docs/PHASE-3-AUDIO-TUNING.md](docs/PHASE-3-AUDIO-TUNING.md) |
-| **Phase 4** | Essential OnePlus 6 features (GCam, AdAway root mode, Charging Control/ACC, BCR call recorder, Alert Slider, OTA workflow) | *Planned (Drafted)* | [docs/PHASE-4-ESSENTIAL-FEATURES.md](docs/PHASE-4-ESSENTIAL-FEATURES.md) |
+| **Phase 3** | Audio tuning (`Poweramp Equalizer` installed, stock `AudioFX` disabled, `DUMP` granted, SELinux `Enforcing` preserved) | **Done** | [docs/PHASE-3-AUDIO-TUNING.md](docs/PHASE-3-AUDIO-TUNING.md) |
+| **Phase 4** | Essential OnePlus 6 features (`GCam 8.1`, `AdAway`, `BCR + BCR-GUI`, native `Charging control`, Alert Slider, OTA workflow) | **Installed & Documented** | [docs/PHASE-4-ESSENTIAL-FEATURES.md](docs/PHASE-4-ESSENTIAL-FEATURES.md) |
 
 ---
 
