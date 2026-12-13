@@ -1,0 +1,15 @@
+# Large ROM, recovery, GApps, and APK binaries (exceeds GitHub 100 MB limit)
+LineageOS ROM/
+Modules/
+EFS_Backup/
+*.zip
+*.img
+*.apk
+*.tar
+*.sha256sum
+*.xml
+!build-manifest-example.xml
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
