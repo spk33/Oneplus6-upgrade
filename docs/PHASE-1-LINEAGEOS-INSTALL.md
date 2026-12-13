@@ -2,7 +2,7 @@
 
 > **Before starting:** Make sure every item in [Phase 0 — Prerequisites](PHASE-0-PREREQUISITES.md) is done, your phone is plugged into your PC in **Fastboot Mode**, and your PowerShell window is inside the project folder:
 > ```powershell
-> cd "D:\Oneplus 6  DEVICE UPGRADE\Oneplus6-upgrade"
+> cd "<path-to>\Oneplus6-upgrade"
 > $pt = "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\Google.PlatformTools_Microsoft.Winget.Source_8wekyb3d8bbwe\platform-tools"
 > $env:Path = "$pt;$env:Path"
 > fastboot devices

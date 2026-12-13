@@ -87,7 +87,7 @@ Plug your OnePlus 6 (in **Fastboot Mode**) into your PC with a USB cable and run
 fastboot devices
 ```
 
-- **Expected output:** `<serial_number>    fastboot` (for our device: `c6392397    fastboot`).
+- **Expected output:** `<serial_number>    fastboot` (example: `1234abcd    fastboot`).
 - **If nothing prints:**
   1. Try a different USB port (USB 2.0 or rear motherboard ports work best) or another cable.
   2. Open **Windows Settings → Windows Update → Advanced options → Optional updates → Driver updates** and install any **Google / OnePlus / Android Bootloader Interface** driver shown, or install the official Google USB Driver via Device Manager.
@@ -142,7 +142,7 @@ Verified SHA-256 checksums (`2026-12-09` build + MindTheGapps `20260915`):
 ## Pre-Phase 1 Readiness Checklist
 
 - [x] `Google.PlatformTools` (`37.0.4`) installed and PATH verified
-- [x] Phone detected in Fastboot Mode (`c6392397 fastboot`)
+- [x] Phone detected in Fastboot Mode (`<serial_number> fastboot`)
 - [x] Bootloader `unlocked:yes` & battery healthy (`4208 mV`)
 - [x] Official LineageOS 22.2 files downloaded and SHA-256 verified
 - [x] MindTheGapps 15.0 ARM64 downloaded and SHA-256 verified
