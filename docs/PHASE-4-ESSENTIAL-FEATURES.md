@@ -9,7 +9,7 @@
 
 | Tool / Mod & Official Link | Root Needed? | Rating / GitHub Stars | Purpose |
 | :--- | :---: | :--- | :--- |
-| **BSG GCam `8.1`** ([Celso Azevedo BSG MGC_8.1](https://www.celsoazevedo.com/files/android/google-camera/dev-bsg/f/dl88/) · [Configs](https://www.celsoazevedo.com/files/android/google-camera/configs-bsg-01/)) | **No** | ⭐ **Must-Have** | Massive HDR+, dynamic range & night-photo upgrade over stock Aperture (`org.codeaurora.snapcam`) |
+| **BSG GCam `8.1`** ([Celso Azevedo BSG MGC_8.1](https://www.celsoazevedo.com/files/android/google-camera/dev-bsg/f/dl88/) · [Configs](https://www.celsoazevedo.com/files/android/google-camera/f/configs-bsg-00/)) | **No** | ⭐ **Must-Have** | Massive HDR+, dynamic range & night-photo upgrade over stock Aperture (`org.codeaurora.snapcam`) |
 | **AdAway `v6.1.4`** ([AdAway/AdAway](https://github.com/AdAway/AdAway)) | **Yes** *(for Root mode)* | ⭐ **Top Pick** · ★ `9,746` | System-wide ad blocking via `/etc/hosts` without occupying the VPN slot |
 | **Systemless Hosts Helper** ([symbuzzer/systemless-hosts-KernelSU-module](https://github.com/symbuzzer/systemless-hosts-KernelSU-module)) | **Yes** | 👍 **Helpful Fix** · ★ `656` (`v1.2.2`) | Only needed if Magisk's built-in `hosts` module fails to write |
 | **LineageOS Charging Control** *(Built-in)* | **No** | ⭐ **Installed / Native** | Native 80% / scheduled charge cap (`vendor.lineage.health.IChargingControl`) |
@@ -24,7 +24,7 @@
 
 LineageOS's built-in **Aperture** camera works reliably, but **GCam** dramatically improves HDR+, dynamic range, night sight, and detail on the OnePlus 6's Snapdragon 845.
 
-- **Download:** [BSG `MGC_8.1.101_A9_GV2b`](https://www.celsoazevedo.com/files/android/google-camera/dev-bsg/f/dl88/) (`MGC_8.1.101_A9_GV2b_snap.apk`, package `org.codeaurora.snapcam` for Snapdragon OnePlus devices) and [OnePlus 6/6T XML configs](https://www.celsoazevedo.com/files/android/google-camera/configs-bsg-01/) (e.g., `⚖️_OP6&6T-Balanced.xml`).
+- **Download:** [BSG `MGC_8.1.101_A9_GV2b`](https://www.celsoazevedo.com/files/android/google-camera/dev-bsg/f/dl88/) (`MGC_8.1.101_A9_GV2b_snap.apk`, package `org.codeaurora.snapcam` for Snapdragon OnePlus devices) and [OnePlus 6/6T XML configs](https://www.celsoazevedo.com/files/android/google-camera/f/configs-bsg-00/) (e.g., `⚖️_OP6&6T-Balanced.xml` or `BeamingSG_final.xml`).
 - **How to load the `.xml` config:**
   1. Install the GCam APK and grant Camera/Mic/Location permissions.
   2. Grant **All files access** (`Files and media`) in App Info if loading configs fails.
