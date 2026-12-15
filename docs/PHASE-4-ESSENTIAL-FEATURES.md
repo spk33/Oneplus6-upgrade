@@ -62,7 +62,7 @@ The OnePlus 6's 3300 mAh battery ages quickly if held at 100% overnight.
 
 - **Important LineageOS + Root-Hiding Tip:**
   1. Flash the `BCR` zip in Magisk.
-  2. Because root-hiding (Zygisk/Shamiko/HMA-OSS) is active for banking apps, if the BCR app isn't visible or crashes, manually extract and install the `.apk` from inside the BCR zip.
+  2. Because root-hiding (`ZygiskNext` + `HMA-OSS`) is active for banking apps, if the BCR app isn't visible or crashes, manually extract and install the `.apk` from inside the BCR zip — and remember to add both `com.chiller3.bcr` (enable *Show system apps*, turn *Exclude system apps* OFF) and `com.github.nicorac.bcrgui` to your HMA-OSS banking blacklist.
   3. Optionally install [nicorac/bcr-gui](https://github.com/nicorac/bcr-gui) (also on IzzyOnDroid) for an easy playback, search, and filename-template UI.
 
 ---
@@ -77,12 +77,13 @@ Check these native LineageOS 22.2 settings right after Phase 1:
 
 ---
 
-## Observed Phase 4 Verification *(2026-12-14 on OnePlus 6)*
+## Observed Phase 4 Verification *(2026-12-14 / 15 on OnePlus 6)*
 
-- **BSG GCam `8.1` (`org.codeaurora.snapcam`):** Installed `MGC_8.1.101_A9_GV2b_snap.apk` and verified loading `BeamingSG_final.xml` (`35,114` B). *(Observation: older `/op6-6t/` and `configs-bsg-01/` URLs on Celso Azevedo return 404; use `dev-bsg/f/dl88/` and `f/configs-bsg-00/`.)*
-- **AdAway `v6.1.4` (`org.adaway`):** Installed alongside Magisk's built-in `hosts` module; pre-granted root (`policy=2`) in `magisk.db` (required under Magisk `v31.1` since interactive `su` popups were removed).
-- **BCR `v3.12` + BCR-GUI `v1.16.0`:** Installed `BCR-3.12-release.zip` via `magisk --install-module`. *(Observation: module installs under `/data/adb/modules/com.chiller3.bcr`—not `bcr`—and mounts `/system/priv-app/com.chiller3.bcr/app-release.apk` with an `addon.d` survival script after reboot.)*
-- **Charging Control:** Verified `vendor.lineage.health.IChargingControl/default` is natively present in `service list` on `enchilada` LineageOS 22.2, avoiding the need for an extra ACC Magisk module.
+- **BSG GCam `8.1` (`org.codeaurora.snapcam`):** Installed `MGC_8.1.101_A9_GV2b_snap.apk` (`8.1.101.345618084`) and verified loading `BeamingSG_final.xml` (`35,114` B) in `/sdcard/GCam/Configs8/`. *(Observation: older `/op6-6t/` and `configs-bsg-01/` URLs on Celso Azevedo return 404; use `dev-bsg/f/dl88/` and `f/configs-bsg-00/`.)*
+- **AdAway `v6.1.4` (`org.adaway`):** Installed alongside Magisk's built-in `hosts` module; pre-granted root (`policy=2`) in `magisk.db` (required under Magisk `v31.1` since interactive `su` popups were removed). Verified `/data/adb/modules/hosts/system/etc/hosts` populated with `90,767` lines (`2,776,165` B).
+- **BCR `v3.12` + BCR-GUI `v1.16.0`:** Installed `BCR-3.12-release.zip` via `magisk --install-module` and verified active (`com.chiller3.bcr` `3.12` mounted at `/system/priv-app/com.chiller3.bcr/app-release.apk`, `com.github.nicorac.bcrgui` `1.16.0` installed).
+- **Charging Control:** Verified `vendor.lineage.health.IChargingControl/default` and `ChargingControlController` (`Enabled: true`, `Limit: 80%`) active natively on `enchilada` LineageOS 22.2, avoiding the need for an extra ACC Magisk module.
+- **Audio & Cleanup Wrap-Up:** Verified `SELinux: Enforcing`, `org.lineageos.audiofx` disabled, and `com.maxmpz.equalizer` (`DUMP` granted). Removed disabled `zygisk_shamiko` and `zygisk_nohello` modules cleanly, leaving a minimal module set (`.TA_utl`, `com.chiller3.bcr`, `hma_oss_zygisk`, `hosts`, `playintegrityfix`, `tricky_store`, `zygisksu`).
 
 ---
 
