@@ -9,7 +9,7 @@ A complete, phased, real-world walkthrough for upgrading a **OnePlus 6 (`enchila
 ## Goals
 
 1. **Goal 1 — Install Official LineageOS 22.2 + Google Apps** cleanly using Lineage Recovery.
-2. **Goal 2 — Root + Banking / BHIM UPI Support** via Magisk + Zygisk + Shamiko + PlayIntegrityFork + TrickyStore.
+2. **Goal 2 — Root + Banking / BHIM UPI Support** via Magisk + ZygiskNext (`just_umount`) + PlayIntegrityFork + TrickyStore + HMA-OSS.
 3. **Goal 3 (Optional) — Best Audio Tuning** (JamesDSP / AudioFX / Dolby / ViPER4Android evaluation) without losing Play Integrity.
 4. **Goal 4 — Essential Daily-Driver Features** (GCam port, battery charging control, Alert Slider, backups, etc.).
 

@@ -12,6 +12,7 @@
 | **Magisk `v31.1`** ([topjohnwu/Magisk](https://github.com/topjohnwu/Magisk)) | ⭐ ★ `64,763` | Systemless root manager |
 | **ZygiskNext `v1.5.3`** ([Dr-TSNG/ZygiskNext](https://github.com/Dr-TSNG/ZygiskNext)) | ⭐ ★ `11,458` | Standalone Zygisk engine **+ built-in root/mount unmounter (`just_umount`)** *(keep Magisk's built-in Zygisk OFF)* |
 | ~~**Shamiko `v1.2.5-414`**~~ | ⚠️ *Skip on Magisk `v31.1`* | **Important:** Shamiko `v1.2.5` fails to unmount on Magisk `v31.1` (`31100`) and creates `no_mount_znctl` which blocks ZygiskNext's own unmounter. Use **ZygiskNext `just_umount`** instead! |
+| ~~**NoHello `v0.0.7`**~~ | ⚠️ *Incompatible with Kernel 4.9* | **Important:** `NoHello` fails on OnePlus 6's Linux `4.9` kernel with `setns(procfd_open(...), CLONE_NEWNS): Invalid argument` (requires Kernel `5.8+`), leaving `/system/etc/hosts` mounted inside BHIM. Use **ZygiskNext `just_umount`** instead! |
 | **PlayIntegrityFork `v19`** ([osm0sis/PlayIntegrityFork](https://github.com/osm0sis/PlayIntegrityFork)) | ⭐ ★ `4,777` | Spoofs device properties/fingerprint for Play Integrity |
 | **TrickyStore `1.4.1`** ([5ec1cff/TrickyStore](https://github.com/5ec1cff/TrickyStore)) | ⭐ ★ `6,553` | Keystore attestation spoofing (hides unlocked bootloader) |
 | **Tricky Addon `v4.4`** ([KOWX712/Tricky-Addon-Update-Target-List](https://github.com/KOWX712/Tricky-Addon-Update-Target-List)) | 👍 ★ `3,586` | WebUI & auto-target-list manager for TrickyStore |
@@ -143,8 +144,9 @@ adb push "Modules\HMA-OSS-ZYGISK-oss-179-release.zip" /sdcard/Download/
      - Tap **Set Custom Keybox** and import a valid, unrevoked OEM `keybox.xml` *(TrickyStore's default bundled `DeviceID="sw"` AOSP keybox only yields `BASIC` integrity)*.
 3. **Configure HMA-OSS (Hide My Applist) for BHIM:**
    - Note: `HMA-OSS-ZYGISK` automatically installs the **HMA-OSS** manager app (grant it root in **Magisk → Superuser** if needed, or open it via **KsuWebUI**).
-   - Open **HMA-OSS** → **Templates** → create a **Blacklist Template** (e.g., `hiding magisk`) containing root-related apps (**Magisk**, **KsuWebUI**, **HMA-OSS**, plus any root audio/ad-block apps you install later).
-   - Go to **App Manage** → tap **BHIM** → tap **Template config** (shows *"using 0 templates"*) → check **`hiding magisk`** → **OK** → tap the **Save** icon (top-right). Repeat for **Google Pay** and any other banking/UPI apps.
+   - Open **HMA-OSS** → **Templates** → create a **Blacklist Template** (e.g., `hiding magisk`) containing **all** root-related and systemless-mod apps:
+     - `Magisk`, `KsuWebUI`, `HMA-OSS`, `AdAway`, `BCR-GUI`, `BCR` *(enable Show system apps)*, and `Key Attestation`.
+   - Go to **App Manage** → tap **BHIM** → tap **Template config** (shows *"using 0 templates"*) → check **`hiding magisk`** → **OK**. Enable presets (**`Custom ROM`**, **`Detector apps`**, and **`Shizuku/Dhizuku apps`** if Poweramp Equalizer holds `DUMP`), turn **Exclude system apps** **OFF** *(so `com.chiller3.bcr` in `/system/priv-app` is hidden in blacklist mode)*, then tap **Save** (top-right). Repeat for **Google Pay** and any other banking/UPI apps.
    - *(Extra tip for Magisk `v31.1`: If any banking app still detects Magisk even with HMA-OSS, after finishing all setup you can simply **uninstall the Magisk app**—Magisk's root daemon, modules, and pre-granted permissions continue working in the background, and you can `adb install "Modules\Magisk-v31.1.apk"` anytime you want to change settings.)*
 4. **Clear Play Services / Store / BHIM Cache & Reboot:**
    - **Settings → Apps → See all apps** (enable *Show system*) → clear **Cache** (and Storage/Data if needed) for:
@@ -168,23 +170,32 @@ adb push "Modules\HMA-OSS-ZYGISK-oss-179-release.zip" /sdcard/Download/
 
 ---
 
-## Observed Test Results & Known Blocker *(Tested 2026-12-14 on OnePlus 6)*
+## Observed Test Results & Known Blocker *(Deep Diagnosis on 2026-12-14 / 15 on OnePlus 6)*
 
-1. **What Worked:**
+1. **What Worked & Leaks Closed:**
    - **Magisk `v31.1` (`31100`):** Patched `boot.img` flashed cleanly onto `boot_a`; SELinux remained `Enforcing`.
    - **EFS + `persist` Backup:** Backed up `modemst1.img`, `modemst2.img`, `fsc.img`, `fsg.img`, and `persist.img` via `/data/local/tmp/efs_bak/` (`D:\` had 0 bytes free, so backup was saved to `C:\Users\<user>\Documents\OnePlus6_EFS_Backup\`).
-   - **Root & Mount Hiding:**
-     - **Issue found:** `Shamiko v1.2.5 (414)` did **not** load/unmount under `Magisk v31.1 (31100)` and created `/data/adb/zygisksu/no_mount_znctl`, blocking `ZygiskNext`'s own unmounter.
-     - **Fix verified:** Disabled `zygisk_shamiko`, removed `no_mount_znctl`, enabled `ZygiskNext` **`just_umount` (`enforce_denylist: 2`)** + **`Use anonymous memory` (`memory_type: 1`)**. Verified `/proc/<pid>/mounts` and `/proc/<pid>/maps` in both **BHIM** and **Google Pay** were completely clean (`no magisk/hosts mounts`).
-   - **App-List Hiding (`HMA-OSS`):** Configured template `hiding magisk` (`Magisk`, `KsuWebUI`, `HMA-OSS`) + `Custom ROM` preset for BHIM and Google Pay via **App Manage → Template config → Save**. Verified `ActivityTaskManager` intent probes from BHIM to `com.topjohnwu.magisk` returned `-92` (not found).
-   - **PlayIntegrityFork (`v19`):** Ran `action.sh` (`Pixel 7a / lynx_beta / 2026-11-05` fingerprint) and updated TrickyStore `security_patch.txt` (`all=2026-11-05`).
+   - **Root & Mount Hiding (`Shamiko` & `NoHello` vs `ZygiskNext` on Kernel `4.9.337`):**
+     - **Issue 1 (`Shamiko v1.2.5-414`):** Failed to load/unmount under `Magisk v31.1 (31100)` and created `/data/adb/zygisksu/no_mount_znctl`, blocking `ZygiskNext`'s own unmounter.
+     - **Issue 2 (`NoHello v0.0.7`):** Tested as a Shamiko alternative, but `logcat` showed `NoHello: setns(procfd_open(...), CLONE_NEWNS): Invalid argument` because OnePlus 6 runs **Linux Kernel `4.9.337`** (`pidfd` `setns` requires Kernel `5.8+`). As a result, `/dev/block/sda17 /system/etc/hosts` (AdAway Systemless Hosts) stayed visible in BHIM's `/proc/<pid>/mounts`.
+     - **Fix verified:** Disabled both `zygisk_shamiko` and `zygisk_nohello`, removed `no_mount_znctl`, and set `ZygiskNext` (`v1.5.3`) to **`just_umount` (`enforce_denylist: 2`)** + **`Use anonymous memory` (`memory_type: 1`)**. Verified inside BHIM (`in.org.npci.upiapp`) that `/proc/<pid>/mounts` and `/proc/<pid>/maps` were completely clean (neither `/system/etc/hosts` nor `/system/priv-app/com.chiller3.bcr` nor any `magisk`/`zygisk` libraries appeared).
+   - **Expired TrickyStore Keybox Fixed (`CertificateExpiredException`):**
+     - Checked `KeyAttestation v1.8.4`: TrickyStore's bundled `keybox.xml` had expired on **Jan 8, 2026** (`CertificateExpiredException` against Dec 2026 clock).
+     - Regenerated a valid-date AOSP keybox (`Dec 14, 2026` – `Dec 11, 2036`) via `/data/adb/modules/.TA_utl/common/get_extra.sh --unknown-kb` and synced `/data/adb/tricky_store/security_patch.txt` (`all=2026-11-05`) with `PlayIntegrityFork`. `KeyAttestation` then ran without certificate expiry errors (`Bootloader is locked`, `Unknown root certificate`).
+   - **App-List Hiding (`HMA-OSS`):**
+     - Logcat showed BHIM (`v4.0.33`) fires `6,100+` filtered PackageManager queries, `ActivityTaskManager` component probes for 14 root/HMA apps (all returned `-92` / not found), `AssetManager2` APK scans, an isolated service (`klo.yui.bnm.IsolatedService`), and native RASP checks (`libpairipcore.so`, `libSecureComponent.so`, `libhxzimxwy.so`, `libitsobciw.so`, `libglbrsgqs.so`).
+     - Expanded template `hiding magisk` to include `Magisk`, `KsuWebUI`, `HMA-OSS`, `AdAway`, `BCR-GUI`, `BCR` (`com.chiller3.bcr`), and `Key Attestation`, enabled `custom_rom`, `detector_apps`, and `shizuku_dhizuku` (`com.maxmpz.equalizer`) presets, and set `excludeSystemApps: false` for BHIM and Google Pay.
+   - **PlayIntegrityFork (`v19`) & Target List Diagnosis:**
+     - Ran `autopif4.sh` (`Pixel 7a`/`Pixel Fold` Android Canary `ZP11.261016.008`, patch `2026-11-05`).
+     - Confirmed OnePlus 6's hardware KeyMaster HAL (`KeyMasterHalDevice`) fails attestation directly with `KeyStoreException: -10003` (`Attest key send cmd failed`) whenever `com.android.vending`, `com.google.android.gms`, or `com.google.android.apps.nbu.paisa.user` are omitted from TrickyStore's `target.txt`. Therefore, TrickyStore **must** keep `com.android.vending`, `com.google.android.gms`, `com.google.android.gsf`, and `com.google.android.apps.nbu.paisa.user` in `target.txt`.
 
-2. **Observed Blocker (BHIM & Google Pay):**
-   - Even with clean mounts/maps, HMA-OSS hiding active, Magisk app APK uninstalled, BHIM storage cleared, Developer Options OFF, and post-reboot `memory_type: 1`:
+2. **Observed Blocker (Why BHIM & Google Pay Still Fail):**
+   - Even with clean mounts/maps, expanded HMA-OSS hiding, `/sdcard/Download/` cleaned of zips/APKs/logs, Magisk APK uninstalled, BHIM data cleared (`pm clear in.org.npci.upiapp`), Developer Options OFF, USB unplugged, and post-reboot `just_umount` + `memory_type: 1`:
+     - **Play Store → Check Integrity** returned **`Labels: []`** (0/3 passing — tested with both `spoofVendingSdk=0` and `spoofVendingSdk=1`; kept `spoofVendingSdk=0` afterward to avoid Play Store SDK-spoof side effects).
      - **Google Pay** displayed: *"Your device may not be secure"*
-     - **BHIM** displayed: *"Security alert: Rooting detected"*
-   - **Root Cause:** On this OnePlus 6 (`teeBroken=true`), `/data/adb/tricky_store/keybox.xml` only has TrickyStore's bundled `DeviceID="sw"` AOSP software keybox (and `Tricky Addon` `--unknown-kb` only generates software `sw` keyboxes). In **2026 on Android 15 (SDK 35)**, Google Play Integrity requires a **valid, non-revoked OEM hardware `keybox.xml`** for `MEETS_DEVICE_INTEGRITY` / `MEETS_STRONG_INTEGRITY`; without it, both Google Pay and BHIM reject Play Integrity attestation.
-   - **To Resolve Later:** Import a valid, unrevoked OEM `keybox.xml` via **KsuWebUI → Tricky Store → ☰ → Set Custom Keybox**, clear Google Play Store / Play Services / BHIM / GPay storage, and reboot.
+     - **BHIM (`v4.0.33`)** displayed: *"Security alert: Rooting detected"* (and logs showed it calls Play Integrity `requestIntegrityToken()` on every launch, plus checks `development_settings_enabled`).
+   - **Root Cause:** On OnePlus 6 (`teeBroken=true`, hardware KeyMaster returning `-10003`), `/data/adb/tricky_store/keybox.xml` currently holds a self-signed AOSP keybox (`CN=Generated` → `Unknown root certificate`). In **late 2026 on Android 15 (SDK 35)**, Google Play Integrity rejects non-OEM/self-signed attestation chains (`Labels: []`), blocking both `MEETS_BASIC_INTEGRITY` and `MEETS_DEVICE_INTEGRITY`. Additionally, unprivileged `getprop` on LineageOS 22.2 `enchilada` still exposes `userdebug` build tags (`ro.build.flavor=lineage_enchilada-userdebug`, `ro.build.display.id=lineage_enchilada-userdebug ...`, `ro.lineage.*`).
+   - **To Resolve Later:** Import a valid, unrevoked OEM hardware `keybox.xml` via **KsuWebUI → Tricky Store → ☰ → Set Custom Keybox**, verify Play Integrity reaches `MEETS_DEVICE_INTEGRITY`, clear Google Play Store / Play Services / BHIM / GPay storage, turn Developer Options OFF, and re-test. *(If BHIM still flags `userdebug` after `MEETS_DEVICE_INTEGRITY` passes, `ro.build.flavor` / `ro.build.display.id` can also be spoofed to `-user` via `resetprop` in a Magisk `service.sh`.)*
 
 ---
 
